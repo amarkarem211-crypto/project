@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ar">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Login - Eye Toggle</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+</head>
+
+<body>
+
+    <h3>Login</h3>
+
+    <label for="username">Username:</label>
+    <input type="text" id="username" placeholder="Username">
+    <br><br>
+
+    <label for="password">Password:</label>
+    <input type="password" id="password" placeholder="Password">
+    <button type="button" id="togglePassword" aria-label="Toggle password visibility">
+        <i class="bi bi-eye-slash"></i>
+    </button>
+    <br><br>
+
+    <button id="loginBtn">Login</button>
+
+    <script>
+        const togglePassword = document.getElementById('togglePassword');
+        const password = document.getElementById('password');
+
+        togglePassword.addEventListener('click', () => {
+            const isPassword = password.getAttribute('type') === 'password';
+            password.setAttribute('type', isPassword ? 'text' : 'password');
+
+            togglePassword.innerHTML = isPassword
+                ? '<i class="bi bi-eye"></i>'
+                : '<i class="bi bi-eye-slash"></i>';
+        });
+    </script>
+
+</body>
+
+</html>
